@@ -39,13 +39,8 @@ def test_everything_else_needs_the_token(client, method, path, headers):
 
 
 def test_the_list_of_guarded_routes_is_complete():
-    ours = {
-        (method, route.path)
-        for route in main.app.routes
-        if getattr(route, "dependant", None)
-        for method in route.methods
-    }
-    assert ours - {("GET", "/")} == set(GUARDED)
+    served = {(m, r.path) for r in main.app.routes for m in r.methods if m != "HEAD"}
+    assert served - {("GET", "/")} == set(GUARDED)
 
 
 def start(client, session, room):
