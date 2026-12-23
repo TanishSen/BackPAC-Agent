@@ -124,7 +124,10 @@ async def lifespan(_: FastAPI):
 
 
 # No CORS: nothing calls this from a browser. The app talks to BackPAC-BE.
-app = FastAPI(title="BackPAC Agent", version="1.0.0", lifespan=lifespan)
+# No docs pages either: FastAPI serves them without the service token.
+app = FastAPI(
+    title="BackPAC Agent", version="1.0.0", lifespan=lifespan, openapi_url=None
+)
 
 # session_id -> the asyncio Task running that bot.
 running: dict[str, asyncio.Task] = {}

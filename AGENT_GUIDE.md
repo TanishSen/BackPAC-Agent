@@ -269,6 +269,7 @@ src/bot/
 scripts/
   chat_brain.py                 terminal chat with the brain (no voice)
   call_agent.py                 a full call with no phone — the acceptance test
+tests/                          offline: routing, search tools, speech text, access
 ```
 
 ## Verified
